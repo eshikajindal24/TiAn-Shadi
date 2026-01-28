@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TiAn Ki Shadi</title>
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            font-family: 'Great Vibes', cursive;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+    font-size: 200px;
+    color: white;
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+    animation: glow 2s infinite alternate, zoomIn 1.5s ease-out;
+        }
+
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px white; }
+            to { text-shadow: 0 0 30px gold; }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+<h1>#TiAn ki shadi</h1>
+
+<script>
+window.onload = function() {
+
+    function burst(x) {
+        confetti({
+            particleCount: 750,
+            spread: 120,
+            startVelocity: 45,
+            gravity: 0.5,
+            ticks: 600,
+            origin: { x: x, y: 0.6 },
+            colors: ['#FFD700', '#FF1493', '#FF69B4', '#FFFFFF', '#FF0000'],
+            shapes: ['circle', 'square']
+        });
+    }
+
+    // Left blast
+    burst(0.1);
+
+    // Right blast
+    burst(0.9);
+
+    // Center powerful blast
+    setTimeout(() => {
+        confetti({
+            particleCount: 1000,
+            spread: 160,
+            startVelocity: 55,
+            gravity: 0.45,
+            ticks: 700,
+            origin: { y: 1 },
+            colors: ['#FFD700', '#FF1493', '#FF69B4', '#FFFFFF', '#FF0000']
+        });
+    }, 400);
+};
+</script>
+
+
+</body>
+</html>
